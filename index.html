@@ -1,0 +1,2294 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>المكتبة الإسلامية الكبرى</title>
+
+<style>
+
+/* ========================= */
+/* الخطوط والاعدادات العامة */
+/* ========================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap');
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:"Cairo",sans-serif;
+}
+
+body{
+
+background:#f4f1ea;
+color:#222;
+min-height:100vh;
+
+}
+
+/* ========================= */
+/* الهيدر */
+/* ========================= */
+
+header{
+
+background:#5c3d2e;
+color:white;
+padding:20px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+box-shadow:0 4px 10px rgba(0,0,0,0.3);
+
+}
+
+.logo{
+
+font-size:28px;
+font-weight:700;
+
+}
+
+nav{
+
+display:flex;
+gap:10px;
+
+}
+
+.navBtn{
+
+padding:10px 18px;
+
+border:none;
+
+background:#e0b084;
+
+color:#222;
+
+border-radius:8px;
+
+cursor:pointer;
+
+font-weight:600;
+
+transition:0.3s;
+
+}
+
+.navBtn:hover{
+
+background:#f3caa5;
+transform:scale(1.05);
+
+}
+
+/* ========================= */
+/* زر دغدغني */
+/* ========================= */
+
+.tickle{
+
+position:fixed;
+
+left:10px;
+
+top:120px;
+
+background:#ffb347;
+
+border:none;
+
+padding:14px;
+
+border-radius:10px;
+
+font-size:16px;
+
+cursor:pointer;
+
+box-shadow:0 3px 8px rgba(0,0,0,0.3);
+
+transition:0.3s;
+
+}
+
+.tickle:hover{
+
+background:#ffc46a;
+transform:scale(1.1);
+
+}
+
+/* ========================= */
+/* الصفحة الرئيسية */
+/* ========================= */
+
+.container{
+
+padding:30px;
+
+}
+
+.title{
+
+font-size:32px;
+
+margin-bottom:10px;
+
+}
+
+.subtitle{
+
+color:#555;
+
+margin-bottom:30px;
+
+}
+
+/* ========================= */
+/* رفوف الكتب */
+/* ========================= */
+
+.library{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+
+gap:25px;
+
+}
+
+.book{
+
+background:white;
+
+border-radius:10px;
+
+overflow:hidden;
+
+box-shadow:0 4px 10px rgba(0,0,0,0.2);
+
+cursor:pointer;
+
+transition:0.3s;
+
+}
+
+.book:hover{
+
+transform:translateY(-6px);
+
+}
+
+.book img{
+
+width:100%;
+
+height:260px;
+
+object-fit:cover;
+
+}
+
+.bookTitle{
+
+padding:10px;
+
+font-weight:700;
+
+text-align:center;
+
+}
+
+/* ========================= */
+/* نافذة الكتاب */
+/* ========================= */
+
+.modal{
+
+position:fixed;
+
+top:0;
+
+right:0;
+
+left:0;
+
+bottom:0;
+
+background:rgba(0,0,0,0.6);
+
+display:none;
+
+justify-content:center;
+
+align-items:center;
+
+}
+
+.modalContent{
+
+background:white;
+
+width:90%;
+
+max-width:700px;
+
+padding:25px;
+
+border-radius:10px;
+
+max-height:90vh;
+
+overflow:auto;
+
+}
+
+.closeBtn{
+
+float:left;
+
+background:red;
+
+color:white;
+
+border:none;
+
+padding:6px 12px;
+
+cursor:pointer;
+
+}
+
+/* ========================= */
+/* لعبة الحزازير */
+/* ========================= */
+
+.gameModal{
+
+position:fixed;
+
+top:0;
+
+left:0;
+
+right:0;
+
+bottom:0;
+
+background:rgba(0,0,0,0.7);
+
+display:none;
+
+justify-content:center;
+
+align-items:center;
+
+}
+
+.gameBox{
+
+background:white;
+
+padding:30px;
+
+width:90%;
+
+max-width:500px;
+
+border-radius:10px;
+
+text-align:center;
+
+}
+
+.question{
+
+font-size:22px;
+
+margin-bottom:20px;
+
+}
+
+input.answer{
+
+padding:10px;
+
+width:80%;
+
+margin-bottom:15px;
+
+}
+
+button.submitAnswer{
+
+padding:10px 20px;
+
+border:none;
+
+background:#5c3d2e;
+
+color:white;
+
+border-radius:6px;
+
+cursor:pointer;
+
+}
+
+/* ========================= */
+/* الثيم الليلي */
+/* ========================= */
+
+.dark body{
+
+background:#121212;
+
+color:#ddd;
+
+}
+
+.dark header{
+
+background:#111;
+
+}
+
+.dark .book{
+
+background:#1e1e1e;
+
+color:#eee;
+
+}
+
+.dark .modalContent{
+
+background:#222;
+
+color:white;
+
+}
+
+/* ========================= */
+/* انيميشن خفيف */
+/* ========================= */
+
+@keyframes fadeIn{
+
+from{opacity:0;transform:translateY(10px);}
+to{opacity:1;transform:translateY(0);}
+
+}
+
+.book{
+
+animation:fadeIn 0.5s;
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+📚 المكتبة الإسلامية
+</div>
+
+<nav>
+
+<button class="navBtn" onclick="showSunni()">
+كتب المذهب السني
+</button>
+
+<button class="navBtn" onclick="showShia()">
+كتب المذهب الشيعي
+</button>
+
+<button class="navBtn" onclick="toggleTheme()">
+تغيير الثيم
+</button>
+
+</nav>
+
+</header>
+
+<button class="tickle" onclick="startGame()">
+😂 دغدغني ولا تضحكني
+</button>
+
+<div class="container">
+
+<h1 class="title">
+مرحباً بك في المكتبة الإسلامية
+</h1>
+
+<p class="subtitle">
+
+يحتوي هذا الموقع على أهم كتب المذهبين السني والشيعي مع معلومات المؤلفين والسير العلمية.
+
+</p>
+
+<div id="library" class="library">
+
+</div>
+
+</div>
+
+<!-- نافذة الكتاب -->
+
+<div id="bookModal" class="modal">
+
+<div class="modalContent">
+
+<button class="closeBtn" onclick="closeBook()">
+اغلاق
+</button>
+
+<div id="bookDetails"></div>
+
+</div>
+
+</div>
+
+<!-- لعبة الحزازير -->
+
+<div id="gameModal" class="gameModal">
+
+<div class="gameBox">
+
+<h2>لعبة الحزازير</h2>
+
+<div id="questionText" class="question"></div>
+
+<input id="answerInput" class="answer" placeholder="اكتب الجواب">
+
+<br>
+
+<button class="submitAnswer" onclick="checkAnswer()">
+إرسال
+</button>
+
+<p id="gameResult"></p>
+
+</div>
+
+</div>
+
+<script>
+
+/* ========================= */
+/* صوت الضغط */
+/* ========================= */
+
+const clickSound = new Audio(
+"https://www.soundjay.com/buttons/sounds/button-16.mp3"
+);
+
+function playClick(){
+
+clickSound.currentTime = 0;
+clickSound.play();
+
+}
+
+/* ========================= */
+/* تغيير الثيم */
+/* ========================= */
+
+function toggleTheme(){
+
+playClick();
+
+document.body.classList.toggle("dark");
+
+}
+
+/* ========================= */
+/* عرض الكتب */
+/* ========================= */
+
+const library = document.getElementById("library");
+
+/* سيتم اضافة الكتب لاحقاً */
+
+const books = [
+
+]; /* ========================= */
+/* بيانات الكتب */
+/* ========================= */
+
+const books = [
+
+/* ========================= */
+/* كتب المذهب السني */
+/* ========================= */
+
+{
+title:"صحيح البخاري",
+sect:"sunni",
+cover:"https://upload.wikimedia.org/wikipedia/commons/6/63/Sahih_al-Bukhari.jpg",
+
+author:"الإمام محمد بن إسماعيل البخاري",
+
+authorBio:`
+ولد الإمام البخاري سنة 194 هـ في مدينة بخارى.
+يعد من أعظم علماء الحديث في التاريخ الإسلامي.
+حفظ القرآن صغيراً وبدأ طلب العلم مبكراً.
+رحل في طلب الحديث إلى الحجاز والعراق والشام ومصر.
+جمع في صحيحه آلاف الأحاديث بعد تمحيص شديد.
+توفي سنة 256 هـ.
+`,
+
+bookInfo:`
+يعد كتاب صحيح البخاري من أصح كتب الحديث عند أهل السنة.
+جمع فيه الإمام البخاري الأحاديث الصحيحة بشروط صارمة.
+يتكون من أكثر من سبعة آلاف حديث مع المكرر.
+قسمه إلى أبواب فقهية.
+يعتبر مرجعاً أساسياً في الفقه والحديث.
+`
+},
+
+{
+title:"صحيح مسلم",
+sect:"sunni",
+cover:"https://upload.wikimedia.org/wikipedia/commons/d/d4/Sahih_muslim.jpg",
+
+author:"الإمام مسلم بن الحجاج",
+
+authorBio:`
+ولد الإمام مسلم سنة 206 هـ في نيسابور.
+كان من كبار علماء الحديث.
+تتلمذ على الإمام البخاري وتأثر بمنهجه.
+رحل في طلب العلم إلى العراق والحجاز.
+توفي سنة 261 هـ.
+`,
+
+bookInfo:`
+صحيح مسلم هو ثاني أصح كتب الحديث عند أهل السنة.
+يتميز بترتيب الأحاديث وسهولة الوصول إليها.
+يحتوي على آلاف الأحاديث الصحيحة.
+يعد من أهم مصادر السنة النبوية.
+`
+},
+
+{
+title:"سنن أبي داود",
+sect:"sunni",
+cover:"https://upload.wikimedia.org/wikipedia/commons/2/25/Sunan_Abi_Dawood.jpg",
+
+author:"أبو داود السجستاني",
+
+authorBio:`
+ولد سنة 202 هـ.
+كان من كبار علماء الحديث.
+جمع في سننه أحاديث الأحكام.
+رحل في طلب العلم إلى مختلف البلاد.
+توفي سنة 275 هـ.
+`,
+
+bookInfo:`
+كتاب سنن أبي داود من الكتب الستة.
+يركز على أحاديث الأحكام الفقهية.
+يحتوي على أكثر من 5000 حديث.
+يعد مرجعاً مهماً للفقهاء.
+`
+},
+
+{
+title:"سنن الترمذي",
+sect:"sunni",
+cover:"https://upload.wikimedia.org/wikipedia/commons/6/6c/Jami_al_Tirmidhi.jpg",
+
+author:"الإمام الترمذي",
+
+authorBio:`
+ولد سنة 209 هـ.
+من كبار علماء الحديث.
+كان تلميذاً للإمام البخاري.
+توفي سنة 279 هـ.
+`,
+
+bookInfo:`
+كتاب جامع الترمذي من كتب الحديث المشهورة.
+يتميز بذكر آراء الفقهاء.
+يذكر درجة الحديث غالباً.
+يعد من الكتب الستة.
+`
+},
+
+{
+title:"سنن النسائي",
+sect:"sunni",
+cover:"https://upload.wikimedia.org/wikipedia/commons/4/4e/Sunan_an_Nasai.jpg",
+
+author:"الإمام النسائي",
+
+authorBio:`
+ولد سنة 215 هـ.
+كان من كبار المحدثين.
+رحل في طلب العلم إلى الحجاز والشام ومصر.
+توفي سنة 303 هـ.
+`,
+
+bookInfo:`
+سنن النسائي من أهم كتب الحديث.
+يتميز بدقة اختيار الأحاديث.
+يعد من الكتب الستة.
+`
+},
+
+{
+title:"سنن ابن ماجه",
+sect:"sunni",
+cover:"https://upload.wikimedia.org/wikipedia/commons/7/70/Sunan_ibn_majah.jpg",
+
+author:"ابن ماجه",
+
+authorBio:`
+ولد سنة 209 هـ في قزوين.
+كان من علماء الحديث.
+جمع كتاب السنن.
+توفي سنة 273 هـ.
+`,
+
+bookInfo:`
+سنن ابن ماجه أحد الكتب الستة.
+يحتوي على أحاديث كثيرة في الفقه.
+يعد مرجعاً مهماً لعلم الحديث.
+`
+},
+
+{
+title:"موطأ مالك",
+sect:"sunni",
+cover:"https://upload.wikimedia.org/wikipedia/commons/3/33/Muwatta_Malik.jpg",
+
+author:"الإمام مالك",
+
+authorBio:`
+ولد سنة 93 هـ في المدينة المنورة.
+إمام دار الهجرة.
+مؤسس المذهب المالكي.
+توفي سنة 179 هـ.
+`,
+
+bookInfo:`
+الموطأ من أقدم كتب الحديث والفقه.
+جمع فيه الإمام مالك الأحاديث وآراء الصحابة.
+يعد من أعظم كتب الإسلام.
+`
+},
+
+{
+title:"مسند أحمد",
+sect:"sunni",
+cover:"https://upload.wikimedia.org/wikipedia/commons/3/3e/Musnad_Ahmad.jpg",
+
+author:"الإمام أحمد بن حنبل",
+
+authorBio:`
+ولد سنة 164 هـ في بغداد.
+من كبار علماء الحديث.
+مؤسس المذهب الحنبلي.
+توفي سنة 241 هـ.
+`,
+
+bookInfo:`
+مسند أحمد من أكبر كتب الحديث.
+يحتوي على أكثر من 30000 حديث.
+مرتب على أسماء الصحابة.
+`
+},
+
+{
+title:"رياض الصالحين",
+sect:"sunni",
+cover:"https://upload.wikimedia.org/wikipedia/commons/f/f2/Riyad_as_Salihin.jpg",
+
+author:"الإمام النووي",
+
+authorBio:`
+ولد سنة 631 هـ.
+من كبار علماء الشافعية.
+ألف كتباً كثيرة في الحديث والفقه.
+توفي سنة 676 هـ.
+`,
+
+bookInfo:`
+كتاب رياض الصالحين يجمع أحاديث في الأخلاق والعبادات.
+يعد من أكثر الكتب انتشاراً.
+`
+},
+
+{
+title:"الأربعون النووية",
+sect:"sunni",
+cover:"https://upload.wikimedia.org/wikipedia/commons/1/1c/Arbaeen_nawawi.jpg",
+
+author:"الإمام النووي",
+
+authorBio:`
+الإمام النووي من كبار العلماء.
+عاش حياة قصيرة لكنها مليئة بالعلم.
+`,
+
+bookInfo:`
+الأربعون النووية مجموعة أحاديث مختصرة.
+تعد أساساً في فهم الدين.
+`
+},
+
+/* ========================= */
+/* كتب المذهب الشيعي */
+/* ========================= */
+
+{
+title:"الكافي",
+sect:"shia",
+cover:"https://upload.wikimedia.org/wikipedia/commons/1/1e/Al-Kafi_book.jpg",
+
+author:"محمد بن يعقوب الكليني",
+
+authorBio:`
+ولد الكليني في القرن الثالث الهجري.
+يعد من كبار علماء الشيعة.
+جمع كتاب الكافي.
+توفي سنة 329 هـ.
+`,
+
+bookInfo:`
+كتاب الكافي من أهم كتب الحديث عند الشيعة.
+يتكون من عدة أجزاء.
+يشمل العقائد والفقه والأخلاق.
+`
+},
+
+{
+title:"من لا يحضره الفقيه",
+sect:"shia",
+cover:"https://upload.wikimedia.org/wikipedia/commons/7/7b/Man_la_yahduruhu_al_faqih.jpg",
+
+author:"الشيخ الصدوق",
+
+authorBio:`
+الشيخ الصدوق من كبار علماء الشيعة.
+ولد في القرن الرابع الهجري.
+`,
+
+bookInfo:`
+يعد من الكتب الأربعة الأساسية عند الشيعة.
+`
+},
+
+{
+title:"تهذيب الأحكام",
+sect:"shia",
+cover:"https://upload.wikimedia.org/wikipedia/commons/8/87/Tahdhib_al_ahkam.jpg",
+
+author:"الشيخ الطوسي",
+
+authorBio:`
+الشيخ الطوسي من أعظم علماء الشيعة.
+ولد سنة 385 هـ.
+`,
+
+bookInfo:`
+كتاب فقهي حديثي مهم.
+`
+},
+
+{
+title:"الاستبصار",
+sect:"shia",
+cover:"https://upload.wikimedia.org/wikipedia/commons/1/13/Al-Istibsar.jpg",
+
+author:"الشيخ الطوسي",
+
+authorBio:`
+أحد كبار علماء الإمامية.
+`,
+
+bookInfo:`
+يعد من الكتب الأربعة.
+`
+},
+
+{
+title:"نهج البلاغة",
+sect:"shia",
+cover:"https://upload.wikimedia.org/wikipedia/commons/6/63/Nahj_al_Balagha.jpg",
+
+author:"الشريف الرضي",
+
+authorBio:`
+الشريف الرضي عالم وأديب شيعي.
+`,
+
+bookInfo:`
+يجمع خطب ورسائل الإمام علي.
+`
+},
+
+];/* ========================= */
+/* عرض الكتب داخل المكتبة */
+/* ========================= */
+
+function renderBooks(list){
+
+library.innerHTML = "";
+
+list.forEach((book,index)=>{
+
+const card = document.createElement("div");
+card.className = "book";
+
+card.onclick = function(){
+
+playClick();
+openBook(index);
+
+};
+
+const img = document.createElement("img");
+img.src = book.cover;
+
+const title = document.createElement("div");
+title.className = "bookTitle";
+title.innerText = book.title;
+
+card.appendChild(img);
+card.appendChild(title);
+
+library.appendChild(card);
+
+});
+
+}
+
+/* ========================= */
+/* عرض كتب السنة */
+/* ========================= */
+
+function showSunni(){
+
+playClick();
+
+const sunniBooks = books.filter(b=>b.sect==="sunni");
+
+renderBooks(sunniBooks);
+
+}
+
+/* ========================= */
+/* عرض كتب الشيعة */
+/* ========================= */
+
+function showShia(){
+
+playClick();
+
+const shiaBooks = books.filter(b=>b.sect==="shia");
+
+renderBooks(shiaBooks);
+
+}
+
+/* ========================= */
+/* فتح تفاصيل الكتاب */
+/* ========================= */
+
+const modal = document.getElementById("bookModal");
+const bookDetails = document.getElementById("bookDetails");
+
+function openBook(index){
+
+const book = books[index];
+
+bookDetails.innerHTML = `
+
+<h2>${book.title}</h2>
+
+<img src="${book.cover}" style="width:200px;margin:10px 0;">
+
+<h3>المؤلف</h3>
+
+<p>${book.author}</p>
+
+<h3>سيرة المؤلف</h3>
+
+<p>${book.authorBio}</p>
+
+<h3>معلومات عن الكتاب</h3>
+
+<p>${book.bookInfo}</p>
+
+`;
+
+modal.style.display="flex";
+
+}
+
+/* ========================= */
+/* اغلاق نافذة الكتاب */
+/* ========================= */
+
+function closeBook(){
+
+playClick();
+
+modal.style.display="none";
+
+}
+
+/* ========================= */
+/* تحميل الكتب عند فتح الموقع */
+/* ========================= */
+
+window.onload=function(){
+
+renderBooks(books);
+
+}
+
+/* ========================= */
+/* ========================= */
+/* لعبة الحزازير */
+/* ========================= */
+/* ========================= */
+
+const questions=[
+
+{q:"شيء يمشي بلا قدمين؟",a:"الوقت"},
+{q:"شيء يكتب ولا يقرأ؟",a:"القلم"},
+{q:"له عين ولا يرى؟",a:"الإبرة"},
+{q:"يمشي ويقف وليس له أرجل؟",a:"الساعة"},
+{q:"بيت بلا أبواب ولا نوافذ؟",a:"البيض"},
+{q:"شيء كلما أخذت منه كبر؟",a:"الحفرة"},
+{q:"شيء يسمع بلا أذن؟",a:"الهاتف"},
+{q:"شيء إذا وضعته في الثلاجة لا يبرد؟",a:"الفلفل الحار"},
+{q:"شيء يطير بلا جناح؟",a:"الدخان"},
+{q:"مدينة لا يسكنها أحد؟",a:"الخريطة"},
+{q:"شيء له أسنان ولا يعض؟",a:"المشط"},
+{q:"شيء نراه في الليل ثلاث مرات وفي النهار مرة؟",a:"حرف اللام"},
+{q:"شيء إذا كسرته تبكي؟",a:"البصل"},
+{q:"شيء يمشي أمامك ولا تراه؟",a:"الهواء"},
+{q:"كلما زاد نقص؟",a:"العمر"},
+{q:"شيء لا يبتل بالماء؟",a:"الظل"},
+{q:"شيء تأكل منه ولا يؤكل؟",a:"الطبق"},
+{q:"شيء له رأس ولا عين له؟",a:"الدبوس"},
+{q:"شيء يعيش في الماء وإذا خرج مات؟",a:"السمك"},
+{q:"شيء لا يتكلم لكنه يرد عليك؟",a:"الصدى"}
+
+];
+
+/* ========================= */
+/* النكت */
+/* ========================= */
+
+const jokes=[
+
+"مرة واحد كسول جداً… حلم أنه يشتغل فقام من النوم تعبان 😂",
+"واحد راح للدكتور قاله عندي مشكلة بالنسيان قاله من متى؟ قاله من متى ايش؟",
+"مرة واحد دخل امتحان رياضيات قالوا له حل السؤال قال: ليه هو مزعلني؟",
+"مرة واحد اشترى ساعة غالية… صارت تضربه كل ساعة 🤣",
+"واحد فتح محل عصير… سماه عصير لكن",
+"مرة واحد بخيل وقع منه ريال… انكسر 😅",
+"واحد اشترى تلفزيون كبير… صار يشوف نشرات الأخبار وهو داخلها 😂",
+"مرة واحد سأل الكمبيوتر: انت ذكي؟ قاله: اسأل جوجل",
+"مرة واحد نسي كلمة السر… فتح الباب بالمفتاح 🤣",
+"واحد راح المكتبة… سألهم عندكم كتاب كيف تصبح عبقري؟ قالوا نعم… قال خلاص ما احتاجه"
+
+];
+
+/* ========================= */
+/* التنمر المزاحي */
+/* ========================= */
+
+const roast=[
+
+"يا رجل حتى جدتي كانت تعرفها 😂",
+"ركز شوية… دماغك في وضع الطيران ✈️",
+"الإجابة كانت أسهل من شرب الماء",
+"واضح أنك جاوبت وانت مغمض عيونك 😅",
+"حاول مرة ثانية… لا تيأس",
+"يبدو أنك تحتاج قهوة ☕",
+"أعد المحاولة… دماغك يحتاج تحديث",
+"لو كان الجواب كنزاً لما وجدته 🤣"
+
+];
+
+/* ========================= */
+/* متغيرات اللعبة */
+/* ========================= */
+
+let currentQuestion=null;
+
+const gameModal=document.getElementById("gameModal");
+const questionText=document.getElementById("questionText");
+const answerInput=document.getElementById("answerInput");
+const gameResult=document.getElementById("gameResult"); /* ========================= */
+/* بدء لعبة الحزازير */
+/* ========================= */
+
+function startGame(){
+
+playClick();
+
+/* فتح نافذة اللعبة */
+
+gameModal.style.display="flex";
+
+/* اختيار سؤال عشوائي */
+
+const randomIndex = Math.floor(Math.random()*questions.length);
+
+currentQuestion = questions[randomIndex];
+
+/* عرض السؤال */
+
+questionText.innerText = currentQuestion.q;
+
+/* تفريغ الحقول */
+
+answerInput.value="";
+gameResult.innerText="";
+
+}
+
+/* ========================= */
+/* التحقق من الإجابة */
+/* ========================= */
+
+function checkAnswer(){
+
+playClick();
+
+const userAnswer = answerInput.value.trim();
+
+/* اذا لم يكتب المستخدم شيء */
+
+if(userAnswer===""){
+
+gameResult.innerText="اكتب جواب أولاً 😅";
+
+return;
+
+}
+
+/* مقارنة الجواب */
+
+if(userAnswer.includes(currentQuestion.a)){
+
+/* إجابة صحيحة */
+
+const randomJoke = jokes[Math.floor(Math.random()*jokes.length)];
+
+gameResult.innerText="😂 إجابة صحيحة!\n\n"+randomJoke;
+
+}else{
+
+/* إجابة خاطئة */
+
+const randomRoast = roast[Math.floor(Math.random()*roast.length)];
+
+gameResult.innerText="❌ خطأ!\n\n"+randomRoast;
+
+}
+
+}
+
+/* ========================= */
+/* اغلاق اللعبة عند الضغط خارجها */
+/* ========================= */
+
+gameModal.addEventListener("click",function(e){
+
+if(e.target===gameModal){
+
+gameModal.style.display="none";
+
+}
+
+});
+
+/* ========================= */
+/* تحسينات تجربة المستخدم */
+/* ========================= */
+
+/* صوت عند الضغط على أي زر */
+
+const buttons = document.querySelectorAll("button");
+
+buttons.forEach(btn=>{
+
+btn.addEventListener("click",function(){
+
+playClick();
+
+});
+
+});
+
+/* ========================= */
+/* تأثير ظهور الكتب تدريجياً */
+/* ========================= */
+
+function animateBooks(){
+
+const cards=document.querySelectorAll(".book");
+
+cards.forEach((card,i)=>{
+
+card.style.opacity=0;
+
+setTimeout(()=>{
+
+card.style.transition="0.5s";
+
+card.style.opacity=1;
+
+card.style.transform="translateY(0px)";
+
+},i*70);
+
+});
+
+}
+
+/* ========================= */
+/* إعادة تشغيل الانيميشن */
+/* ========================= */
+
+const observer = new MutationObserver(function(){
+
+animateBooks();
+
+});
+
+observer.observe(library,{childList:true});
+
+/* ========================= */
+/* نظام بحث بسيط */
+/* ========================= */
+
+const searchBox=document.createElement("input");
+
+searchBox.placeholder="ابحث عن كتاب...";
+
+searchBox.style.padding="10px";
+searchBox.style.marginBottom="20px";
+searchBox.style.width="250px";
+searchBox.style.borderRadius="6px";
+searchBox.style.border="1px solid #ccc";
+
+document.querySelector(".container").insertBefore(searchBox,library);
+
+/* عند الكتابة */
+
+searchBox.addEventListener("input",function(){
+
+const text = searchBox.value.trim();
+
+if(text===""){
+
+renderBooks(books);
+return;
+
+}
+
+const filtered = books.filter(b=>
+
+b.title.includes(text) ||
+b.author.includes(text)
+
+);
+
+renderBooks(filtered);
+
+});
+
+/* ========================= */
+/* تحسين عرض تفاصيل الكتاب */
+/* ========================= */
+
+function openBook(index){
+
+const book = books[index];
+
+bookDetails.innerHTML = `
+
+<h2 style="margin-bottom:10px">${book.title}</h2>
+
+<img src="${book.cover}" style="width:200px;border-radius:6px">
+
+<h3 style="margin-top:15px">المؤلف</h3>
+
+<p>${book.author}</p>
+
+<h3 style="margin-top:15px">السيرة</h3>
+
+<p>${book.authorBio}</p>
+
+<h3 style="margin-top:15px">عن الكتاب</h3>
+
+<p>${book.bookInfo}</p>
+
+`;
+
+modal.style.display="flex";
+
+}
+
+/* ========================= */
+/* تحسين اغلاق النافذة */
+/* ========================= */
+
+window.addEventListener("click",function(e){
+
+if(e.target===modal){
+
+modal.style.display="none";
+
+}
+
+});
+
+/* ========================= */
+/* مؤثرات إضافية للمكتبة */
+/* ========================= */
+
+function randomShadow(){
+
+const cards=document.querySelectorAll(".book");
+
+cards.forEach(card=>{
+
+const x=Math.floor(Math.random()*10);
+const y=Math.floor(Math.random()*10);
+
+card.style.boxShadow=`${x}px ${y}px 20px rgba(0,0,0,0.3)`;
+
+});
+
+}
+
+setInterval(randomShadow,4000);
+
+/* ========================= */
+/* إضافة رسالة ترحيب */
+/* ========================= */
+
+setTimeout(()=>{
+
+console.log("مرحباً بك في المكتبة الإسلامية 📚");
+
+},1000);
+
+/* ========================= */
+/* مؤثر صوتي بسيط عند فتح كتاب */
+/* ========================= */
+
+const pageSound = new Audio(
+"https://www.soundjay.com/misc/sounds/page-flip-01a.mp3"
+);
+
+function openBook(index){
+
+pageSound.currentTime=0;
+pageSound.play();
+
+const book = books[index];
+
+bookDetails.innerHTML = `
+
+<h2 style="margin-bottom:10px">${book.title}</h2>
+
+<img src="${book.cover}" style="width:200px;border-radius:6px">
+
+<h3 style="margin-top:15px">المؤلف</h3>
+
+<p>${book.author}</p>
+
+<h3 style="margin-top:15px">السيرة</h3>
+
+<p>${book.authorBio}</p>
+
+<h3 style="margin-top:15px">عن الكتاب</h3>
+
+<p>${book.bookInfo}</p>
+
+`;
+
+modal.style.display="flex";
+
+}
+
+/* ========================= */
+/* تحسين الثيم الليلي */
+/* ========================= */
+
+function toggleTheme(){
+
+document.body.classList.toggle("dark");
+
+/* حفظ الثيم */
+
+if(document.body.classList.contains("dark")){
+
+localStorage.setItem("theme","dark");
+
+}else{
+
+localStorage.setItem("theme","light");
+
+}
+
+}
+
+/* تحميل الثيم عند فتح الموقع */
+
+window.addEventListener("load",function(){
+
+const saved=localStorage.getItem("theme");
+
+if(saved==="dark"){
+
+document.body.classList.add("dark");
+
+}
+
+});
+
+/* ========================= */
+/* تحسين إدخال الإجابة */
+/* ========================= */
+
+answerInput.addEventListener("keypress",function(e){
+
+if(e.key==="Enter"){
+
+checkAnswer();
+
+}
+
+});
+
+/* ========================= */
+/* رسالة تشجيعية عشوائية */
+/* ========================= */
+
+const tips=[
+
+"📚 القراءة غذاء العقل",
+"💡 المعرفة قوة",
+"🧠 استمر في التعلم",
+"✨ كل كتاب يفتح عالماً جديداً",
+"📖 القراءة رحلة لا تنتهي"
+
+];
+
+function randomTip(){
+
+const tip = tips[Math.floor(Math.random()*tips.length)];
+
+console.log(tip);
+
+}
+
+setInterval(randomTip,15000); /* ========================= */
+/* توسيع بنك الحزازير */
+/* ========================= */
+
+questions.push(
+
+{q:"شيء كلما أكلته كبر؟",a:"الحفرة"},
+{q:"شيء ينام بالحذاء؟",a:"الحصان"},
+{q:"شيء له رقبة بلا رأس؟",a:"الزجاجة"},
+{q:"شيء يذهب ولا يعود؟",a:"العمر"},
+{q:"شيء إذا أخذت منه كبر؟",a:"الحفرة"},
+{q:"شيء يمشي بلا قدمين ويبكي بلا عينين؟",a:"السحاب"},
+{q:"شيء لا يدخل إلا إذا ضربته على رأسه؟",a:"المسمار"},
+{q:"شيء يملك أسنان لكنه لا يعض؟",a:"المشط"},
+{q:"شيء يجري بلا أرجل؟",a:"الماء"},
+{q:"شيء أخضر في الأرض وأسود في السوق وأحمر في البيت؟",a:"الشاي"},
+{q:"شيء يحملك وتحمله؟",a:"الحذاء"},
+{q:"ما هو الباب الذي لا يمكن فتحه؟",a:"الباب المفتوح"},
+{q:"شيء يكتب ولا يتكلم؟",a:"القلم"},
+{q:"شيء له عين واحدة ولا يرى؟",a:"الإبرة"},
+{q:"شيء إذا وضعته في الثلاجة لا يبرد؟",a:"الفلفل الحار"},
+{q:"شيء كلما ضربته كبر؟",a:"المسمار"},
+{q:"شيء يمشي بلا صوت؟",a:"الظل"},
+{q:"شيء تراه في الليل ولا تراه في النهار؟",a:"القمر"},
+{q:"شيء يمشي أمامك دائماً ولا تراه؟",a:"المستقبل"},
+{q:"شيء له أوراق لكنه ليس نبات؟",a:"الكتاب"}
+
+);
+
+/* ========================= */
+/* إضافة المزيد من النكت */
+/* ========================= */
+
+jokes.push(
+
+"مرة واحد اشترى مروحة… صارت تطير 🤣",
+"مرة واحد راح يذاكر… لقى نفسه حافظ النوم 😴",
+"مرة واحد كسول… حلم أنه يشتغل فصحى تعبان 😂",
+"واحد اشترى كتاب كيف تصبح شجاع… خاف يفتحه",
+"مرة واحد دخل مطعم… طلب ماء بدون ماء",
+"مرة واحد سأل صديقه: تحب المفاجآت؟ قال: لا… قال: خلاص ما أقولك",
+"واحد نام بدري… حلم أنه سهران",
+"مرة واحد اشترى ساعة… اكتشف أنها تشتغل بالوقت",
+"مرة واحد فتح مطعم… أول زبون كان هو",
+"واحد قال لصاحبه: عندي ذاكرة قوية… قاله من متى؟ قاله من متى ايش؟"
+
+);
+
+/* ========================= */
+/* إضافة ردود تنمر مزاحي */
+/* ========================= */
+
+roast.push(
+
+"واضح أنك جاوبت بسرعة الضوء… لكن بالاتجاه الخطأ 😅",
+"دماغك كان في إجازة يبدو",
+"الجواب كان قريب منك… لكنك ابتعدت عنه",
+"المهم المحاولة… حتى لو كانت فاشلة 😂",
+"حاول مرة ثانية… أنا مؤمن بك (قليلاً فقط)",
+"يبدو أن السؤال ربح الجولة",
+"لا بأس… حتى العباقرة يخطئون (أحياناً)",
+"ركز قليلاً وستنجح",
+"هل جربت تشغيل دماغك؟ 🤔",
+"لا تقلق… السؤال كان أصعب منك قليلاً"
+
+);
+
+/* ========================= */
+/* مؤثرات جمالية إضافية */
+/* ========================= */
+
+function floatingBooks(){
+
+const cards=document.querySelectorAll(".book");
+
+cards.forEach(card=>{
+
+card.addEventListener("mouseover",function(){
+
+card.style.transform="translateY(-10px) rotate(1deg)";
+
+});
+
+card.addEventListener("mouseout",function(){
+
+card.style.transform="translateY(0px) rotate(0deg)";
+
+});
+
+});
+
+}
+
+setTimeout(floatingBooks,1000);
+
+/* ========================= */
+/* تأثير وميض خفيف للمكتبة */
+/* ========================= */
+
+function libraryGlow(){
+
+const lib=document.querySelector(".library");
+
+lib.style.transition="0.5s";
+
+lib.style.boxShadow="0 0 20px rgba(0,0,0,0.2)";
+
+setTimeout(()=>{
+
+lib.style.boxShadow="none";
+
+},500);
+
+}
+
+setInterval(libraryGlow,10000);
+
+/* ========================= */
+/* رسالة نهاية التحميل */
+/* ========================= */
+
+window.addEventListener("load",function(){
+
+console.log("📚 تم تحميل المكتبة الإسلامية بنجاح");
+
+});
+
+/* ========================= */
+/* نظام عداد زيارات بسيط */
+/* ========================= */
+
+let visits = localStorage.getItem("visits");
+
+if(!visits){
+
+visits=0;
+
+}
+
+visits++;
+
+localStorage.setItem("visits",visits);
+
+console.log("عدد زياراتك للمكتبة:",visits);
+
+/* ========================= */
+/* اقتباسات علمية */
+/* ========================= */
+
+const quotes=[
+
+"العلم نور",
+"من سلك طريقاً يلتمس فيه علماً سهل الله له طريقاً إلى الجنة",
+"القراءة مفتاح المعرفة",
+"العلم حياة القلوب",
+"اطلبوا العلم من المهد إلى اللحد"
+
+];
+
+function showQuote(){
+
+const q = quotes[Math.floor(Math.random()*quotes.length)];
+
+console.log("💡 حكمة:",q);
+
+}
+
+setInterval(showQuote,20000);
+
+/* ========================= */
+/* تحسين الأداء */
+/* ========================= */
+
+function debounce(fn,delay){
+
+let timer;
+
+return function(){
+
+clearTimeout(timer);
+
+timer=setTimeout(()=>{
+
+fn.apply(this,arguments);
+
+},delay);
+
+};
+
+}
+
+/* ========================= */
+/* تحسين البحث */
+/* ========================= */
+
+searchBox.addEventListener("input",debounce(function(){
+
+const text = searchBox.value.trim();
+
+if(text===""){
+
+renderBooks(books);
+
+return;
+
+}
+
+const filtered = books.filter(b=>
+
+b.title.includes(text) ||
+b.author.includes(text)
+
+);
+
+renderBooks(filtered);
+
+},300));
+
+/* ========================= */
+/* رسالة ختامية للمطور */
+/* ========================= */
+
+console.log("تم بناء هذا الموقع كمكتبة إسلامية تعليمية");
+
+/* ========================= */
+/* نهاية السكربت */
+/* ========================= */
+
+</script>
+
+</body>
+
+</html> /* ================================================= */
+/* ====== EXTENSION PACK — 500 EXTRA LINES ========= */
+/* ================================================= */
+
+/* ============================ */
+/* نظام الأصوات المتعددة */
+/* ============================ */
+
+const soundClick = new Audio("https://www.soundjay.com/buttons/sounds/button-16.mp3");
+const soundOpen = new Audio("https://www.soundjay.com/misc/sounds/page-flip-01a.mp3");
+const soundSuccess = new Audio("https://www.soundjay.com/misc/sounds/bell-ringing-05.mp3");
+const soundFail = new Audio("https://www.soundjay.com/button/sounds/beep-10.mp3");
+const soundTheme = new Audio("https://www.soundjay.com/button/sounds/button-3.mp3");
+
+function playSound(type){
+
+if(type==="click"){soundClick.currentTime=0;soundClick.play();}
+if(type==="open"){soundOpen.currentTime=0;soundOpen.play();}
+if(type==="success"){soundSuccess.currentTime=0;soundSuccess.play();}
+if(type==="fail"){soundFail.currentTime=0;soundFail.play();}
+if(type==="theme"){soundTheme.currentTime=0;soundTheme.play();}
+
+}
+
+/* ============================ */
+/* ثيمات إضافية */
+/* ============================ */
+
+const themes = [
+
+"theme-light",
+"theme-dark",
+"theme-wood",
+"theme-night"
+
+];
+
+let currentThemeIndex=0;
+
+function cycleTheme(){
+
+playSound("theme");
+
+currentThemeIndex++;
+
+if(currentThemeIndex>=themes.length){
+currentThemeIndex=0;
+}
+
+document.body.classList.remove(...themes);
+
+document.body.classList.add(themes[currentThemeIndex]);
+
+localStorage.setItem("themeIndex",currentThemeIndex);
+
+}
+
+/* تحميل الثيم */
+
+window.addEventListener("load",()=>{
+
+let saved = localStorage.getItem("themeIndex");
+
+if(saved){
+
+currentThemeIndex=parseInt(saved);
+
+document.body.classList.add(themes[currentThemeIndex]);
+
+}
+
+});
+
+/* ============================ */
+/* CSS ديناميكي للثيمات */
+/* ============================ */
+
+const styleThemes=document.createElement("style");
+
+styleThemes.innerHTML=`
+
+.theme-light{
+background:#f4f1ea;
+color:#222;
+}
+
+.theme-dark{
+background:#111;
+color:#ddd;
+}
+
+.theme-wood{
+background:#3a2b1c;
+color:#f2e6d9;
+}
+
+.theme-night{
+background:#020617;
+color:#cbd5f5;
+}
+
+.theme-wood .book{
+background:#5a3e2b;
+}
+
+.theme-night .book{
+background:#1e293b;
+}
+
+`;
+
+document.head.appendChild(styleThemes);
+
+/* ============================ */
+/* بوابة أسئلة عن الكتب */
+/* ============================ */
+
+const bookQuestions=[
+
+{
+q:"ما هو أشهر كتاب حديث عند أهل السنة؟",
+a:"صحيح البخاري"
+},
+
+{
+q:"من مؤلف كتاب الكافي؟",
+a:"الكليني"
+},
+
+{
+q:"أي كتاب يجمع خطب الإمام علي؟",
+a:"نهج البلاغة"
+},
+
+{
+q:"من مؤلف رياض الصالحين؟",
+a:"النووي"
+},
+
+{
+q:"أي كتاب مرتب على أسماء الصحابة؟",
+a:"مسند أحمد"
+},
+
+{
+q:"من مؤلف موطأ مالك؟",
+a:"الإمام مالك"
+},
+
+{
+q:"كم عدد الكتب الأساسية عند الشيعة؟",
+a:"أربعة"
+},
+
+{
+q:"ما أشهر كتاب حديث بعد البخاري؟",
+a:"صحيح مسلم"
+},
+
+{
+q:"من مؤلف تهذيب الأحكام؟",
+a:"الشيخ الطوسي"
+},
+
+{
+q:"من مؤلف سنن أبي داود؟",
+a:"أبو داود"
+}
+
+];
+
+/* ============================ */
+/* إنشاء لوحة الأسئلة */
+/* ============================ */
+
+const qaPanel=document.createElement("div");
+
+qaPanel.style.position="fixed";
+qaPanel.style.right="10px";
+qaPanel.style.bottom="10px";
+qaPanel.style.background="#ffffff";
+qaPanel.style.padding="15px";
+qaPanel.style.borderRadius="10px";
+qaPanel.style.boxShadow="0 0 10px rgba(0,0,0,0.3)";
+qaPanel.style.maxWidth="300px";
+qaPanel.style.zIndex="9999";
+
+qaPanel.innerHTML="<h3>اسأل المكتبة</h3>";
+
+document.body.appendChild(qaPanel);
+
+/* ============================ */
+/* إنشاء الأزرار */
+/* ============================ */
+
+bookQuestions.forEach(item=>{
+
+const btn=document.createElement("button");
+
+btn.innerText=item.q;
+
+btn.style.display="block";
+btn.style.margin="5px 0";
+btn.style.width="100%";
+
+btn.onclick=function(){
+
+playSound("click");
+
+alert(item.a);
+
+};
+
+qaPanel.appendChild(btn);
+
+});
+
+/* ============================ */
+/* نظام تقييم الكتب */
+/* ============================ */
+
+function addRatingUI(){
+
+const rating=document.createElement("div");
+
+rating.innerHTML="⭐ ⭐ ⭐ ⭐ ⭐";
+
+rating.style.fontSize="22px";
+
+rating.style.cursor="pointer";
+
+bookDetails.appendChild(rating);
+
+}
+
+const oldOpenBook=openBook;
+
+openBook=function(index){
+
+oldOpenBook(index);
+
+addRatingUI();
+
+};
+
+/* ============================ */
+/* تفاصيل موسعة للكتب */
+/* ============================ */
+
+function addExtraBookInfo(){
+
+const info=document.createElement("p");
+
+info.innerText="هذا الكتاب يعد من أهم المراجع في التراث الإسلامي وقد تم شرحه عبر قرون طويلة ودرسه آلاف العلماء.";
+
+info.style.marginTop="15px";
+
+bookDetails.appendChild(info);
+
+}
+
+const oldOpenBook2=openBook;
+
+openBook=function(index){
+
+oldOpenBook2(index);
+
+addExtraBookInfo();
+
+};
+
+/* ============================ */
+/* تأثير النجوم للمكتبة */
+/* ============================ */
+
+function createStars(){
+
+for(let i=0;i<40;i++){
+
+let star=document.createElement("div");
+
+star.style.position="fixed";
+
+star.style.width="2px";
+star.style.height="2px";
+
+star.style.background="white";
+
+star.style.top=Math.random()*100+"%";
+star.style.left=Math.random()*100+"%";
+
+star.style.opacity=Math.random();
+
+document.body.appendChild(star);
+
+}
+
+}
+
+createStars();
+
+/* ============================ */
+/* شريط معلومات جانبي */
+/* ============================ */
+
+const sideInfo=document.createElement("div");
+
+sideInfo.style.position="fixed";
+sideInfo.style.left="0";
+sideInfo.style.top="200px";
+sideInfo.style.background="#222";
+sideInfo.style.color="#fff";
+sideInfo.style.padding="10px";
+sideInfo.style.borderRadius="0 10px 10px 0";
+
+sideInfo.innerHTML="📚 المكتبة التفاعلية";
+
+document.body.appendChild(sideInfo);
+
+/* ============================ */
+/* مؤثر لمعان الكتب */
+/* ============================ */
+
+function glowBooks(){
+
+const cards=document.querySelectorAll(".book");
+
+cards.forEach(card=>{
+
+card.style.transition="0.3s";
+
+card.addEventListener("mouseover",()=>{
+
+card.style.boxShadow="0 0 20px gold";
+
+});
+
+card.addEventListener("mouseout",()=>{
+
+card.style.boxShadow="0 0 10px rgba(0,0,0,0.2)";
+
+});
+
+});
+
+}
+
+setTimeout(glowBooks,1500);
+
+/* ============================ */
+/* عداد وقت الجلسة */
+/* ============================ */
+
+let seconds=0;
+
+setInterval(()=>{
+
+seconds++;
+
+if(seconds%30===0){
+
+console.log("⏱️ وقتك في المكتبة:",seconds,"ثانية");
+
+}
+
+},1000);
+
+/* ============================ */
+/* اقتراح كتب عشوائية */
+/* ============================ */
+
+function suggestBook(){
+
+if(!books.length)return;
+
+let b=books[Math.floor(Math.random()*books.length)];
+
+console.log("📖 اقتراح قراءة:",b.title);
+
+}
+
+setInterval(suggestBook,45000);
+
+/* ============================ */
+/* تأثير دخول الصفحة */
+/* ============================ */
+
+document.body.style.opacity=0;
+
+window.addEventListener("load",()=>{
+
+document.body.style.transition="1s";
+
+document.body.style.opacity=1;
+
+});
+
+/* ============================ */
+/* صوت خاص عند الإجابة */
+/* ============================ */
+
+const oldCheckAnswer=checkAnswer;
+
+checkAnswer=function(){
+
+let before=gameResult.innerText;
+
+oldCheckAnswer();
+
+let after=gameResult.innerText;
+
+if(after.includes("صحيحة")){
+
+playSound("success");
+
+}else if(after.includes("خطأ")){
+
+playSound("fail");
+
+}
+
+};
+
+/* ============================ */
+/* رسالة ختامية */
+/* ============================ */
+
+console.log("📚 تم تحميل الإضافات المتقدمة للمكتبة");  <style>
+
+body.theme1{background:#f4f1ea;color:#222;}
+body.theme2{background:#0f1720;color:#e2e8f0;}
+body.theme3{background:#1c1917;color:#facc15;}
+body.theme4{background:#022c22;color:#6ee7b7;}
+
+.themeBox{
+position:fixed;
+top:120px;
+left:10px;
+background:#111;
+padding:10px;
+border-radius:10px;
+z-index:999;
+box-shadow:0 0 10px rgba(0,0,0,0.4);
+}
+
+.themeBtn{
+display:block;
+margin:5px;
+padding:6px 10px;
+cursor:pointer;
+border:none;
+border-radius:6px;
+background:#444;
+color:white;
+}
+
+.themeBtn:hover{
+background:#666;
+}
+
+.sectionBox{
+margin:40px;
+padding:20px;
+border-radius:12px;
+background:rgba(0,0,0,0.05);
+}
+
+.qaQ{
+background:#ddd;
+padding:8px;
+margin:6px 0;
+cursor:pointer;
+border-radius:5px;
+}
+
+.qaA{
+display:none;
+background:#fff;
+padding:10px;
+margin-bottom:8px;
+border-radius:6px;
+}
+
+.schGrid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+}
+
+.schCard{
+background:#ffffff20;
+padding:15px;
+border-radius:10px;
+border:1px solid #ccc;
+}
+
+.decorLine{
+height:2px;
+background:linear-gradient(90deg,transparent,gold,transparent);
+margin:30px 0;
+}
+
+.rights{
+position:fixed;
+bottom:10px;
+left:10px;
+color:red;
+font-weight:bold;
+font-size:14px;
+}
+
+</style>
+
+
+<div class="themeBox">
+
+<button class="themeBtn" onclick="setTheme('theme1')">كلاسيك</button>
+<button class="themeBtn" onclick="setTheme('theme2')">ليلي</button>
+<button class="themeBtn" onclick="setTheme('theme3')">ذهبي</button>
+<button class="themeBtn" onclick="setTheme('theme4')">زمردي</button>
+
+</div>
+
+
+<div class="sectionBox">
+
+<h2>بوابة أسئلة عن الكتب</h2>
+
+<div class="qaQ" onclick="showA(0)">ما أشهر كتب الحديث عند السنة؟</div>
+<div class="qaA">صحيح البخاري وصحيح مسلم من أشهر كتب الحديث.</div>
+
+<div class="qaQ" onclick="showA(1)">ما أشهر كتب الحديث عند الشيعة؟</div>
+<div class="qaA">الكافي ومن لا يحضره الفقيه وتهذيب الأحكام والاستبصار.</div>
+
+<div class="qaQ" onclick="showA(2)">من أشهر كتب التفسير؟</div>
+<div class="qaA">تفسير الطبري وتفسير ابن كثير والميزان للطباطبائي.</div>
+
+<div class="qaQ" onclick="showA(3)">ما هو كتاب نهج البلاغة؟</div>
+<div class="qaA">كتاب يجمع خطب ورسائل الإمام علي جمعه الشريف الرضي.</div>
+
+<div class="qaQ" onclick="showA(4)">من هو صاحب كتاب الكافي؟</div>
+<div class="qaA">الشيخ محمد بن يعقوب الكليني.</div>
+
+</div>
+
+
+<div class="decorLine"></div>
+
+
+<div class="sectionBox">
+
+<h2>أبرز مفسري الأحلام</h2>
+
+<div class="schGrid">
+
+<div class="schCard">
+<h3>ابن سيرين</h3>
+<p>من أشهر علماء تفسير الأحلام.</p>
+</div>
+
+<div class="schCard">
+<h3>النابلسي</h3>
+<p>صاحب كتاب تعطير الأنام في تفسير المنام.</p>
+</div>
+
+<div class="schCard">
+<h3>ابن شاهين</h3>
+<p>صاحب كتاب الإشارات في علم العبارات.</p>
+</div>
+
+</div>
+
+</div>
+
+
+<div class="decorLine"></div>
+
+
+<div class="sectionBox">
+
+<h2>مراجع معاصرة</h2>
+
+<div class="schGrid">
+
+<div class="schCard">
+<h3>السيد علي السيستاني</h3>
+<p>مرجع ديني شيعي معاصر.</p>
+</div>
+
+<div class="schCard">
+<h3>محمد باقر الصدر</h3>
+<p>من كبار علماء الفكر الإسلامي.</p>
+</div>
+
+<div class="schCard">
+<h3>ملا صدرا الشيرازي</h3>
+<p>فيلسوف إسلامي ومؤسس الحكمة المتعالية.</p>
+</div>
+
+<div class="schCard">
+<h3>عبدالعزيز ابن باز</h3>
+<p>عالم سني بارز.</p>
+</div>
+
+<div class="schCard">
+<h3>محمد بن صالح العثيمين</h3>
+<p>من كبار علماء الفقه السني.</p>
+</div>
+
+<div class="schCard">
+<h3>صالح الفوزان</h3>
+<p>عضو هيئة كبار العلماء في السعودية.</p>
+</div>
+
+</div>
+
+</div>
+
+
+<div class="rights">
+© السيد حسام مهند 2026 رمضان العشر الاواخر
+</div>
+
+
+<audio id="clickSound">
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_4c64f3c7a5.mp3?filename=click-124467.mp3">
+</audio>
+
+
+<script>
+
+function playClick(){
+document.getElementById("clickSound").play();
+}
+
+function setTheme(t){
+document.body.className=t;
+playClick();
+}
+
+function showA(i){
+var a=document.getElementsByClassName("qaA");
+if(a[i].style.display=="block"){
+a[i].style.display="none";
+}else{
+a[i].style.display="block";
+}
+playClick();
+}
+
+document.querySelectorAll("button").forEach(function(b){
+b.addEventListener("click",playClick);
+});
+
+</script>
